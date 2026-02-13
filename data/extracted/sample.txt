@@ -1,0 +1,127 @@
+Decentralized Group Expense and Savings Management System Using 
+Blockchain Smart Contracts
+Field of the Invention
+The present invention relates to the field of financial technology (FinTech) and, more particularly, to  
+decentralized systems for managing, recording, and verifying group-based financial activities  
+such as shared expenses and savings.The invention leverages blockchain smart contracts  to ensure  
+secure,  transparent,  and  automated  financial  management  among  multiple  participants  without  
+requiring a centralized authority.
+Background of the Invention
+Conventional expense-sharing platforms rely heavily on centralized databases and intermediaries to 
+record and manage transactions. This centralization introduces several challenges — such as data 
+tampering, lack of transparency, and single points of failure.
+Users must trust that the service provider accurately maintains and secures their financial data, which 
+creates inherent risks in group-based financial systems.
+Moreover, traditional systems provide limited visibility into how expenses are handled, and there is 
+often no immutable record of financial activities accessible to all members. This can lead to disputes, 
+inconsistencies, and delays in settlements.
+Blockchain technology, with its decentralized and tamper-proof ledger, offers a viable alternative. 
+However, existing applications in this domain are either overly technical or do not offer intuitive group 
+management features integrated with wallet-based identity verification.
+Hence, there is a strong need for a trustless and transparent expense management system that 
+operates without intermediaries, enabling users to track, record, and verify shared financial activities 
+securely and efficiently.
+Summary of the Invention
+The invention proposes a blockchain-based decentralized platform for managing shared group 
+expenses and savings.
+It provides a mechanism for creating and managing financial groups, recording transactions directly on-
+chain, and automatically computing balances and settlements between members.
+The system consists of three key layers:
+1. A smart contract layer deployed on a blockchain network that records and verifies all group 
+activities.
+2. A frontend layer (web or mobile) that serves as the user interface for interacting with the 
+blockchain.
+3. A wallet interface layer that enables participants to connect their blockchain wallets for 
+authentication and transaction signing.
+The system ensures real-time transparency, tamper-proof record keeping, and automated balance 
+settlement, eliminating the need for intermediaries or centralized databases.
+Additionally, the system is designed with offline-first and localized accessibility features, making it 
+adaptable to low-connectivity or regional environments.
+Detailed Description of the Invention
+System Overview
+The system comprises the following components:
+• Frontend Application Layer: A user interface built with modern web or mobile frameworks 
+such as React or Flutter, allowing users to view, manage, and analyze their group financial data.
+• Smart Contract Layer: A set of blockchain-based contracts (e.g., ChainSaver.sol) deployed on 
+an Ethereum-compatible network. These contracts store all transactions, group information, and 
+balances immutably.
+• Wallet Interface Layer: This layer handles user authentication and transaction execution 
+through wallets like MetaMask or WalletConnect, ensuring secure cryptographic verification of 
+all actions.
+• Data Persistence Layer: Instead of relying on traditional databases, this layer uses the 
+blockchain itself to permanently store transaction and group data.
+Smart Contract Functionalities
+The ChainSaver.sol smart contract implements the core financial logic of the invention. Its primary 
+functions include:
+1. Group Creation:
+function createGroup(string memory groupName) public;
+• Registers a new financial group on the blockchain.
+• Assigns the caller’s wallet address as the administrator.
+• Generates a unique group identifier that can be referenced in subsequent operations.
+2. Adding Expenses:
+function addExpense(uint groupId, string memory description, uint amount) 
+public;
+• Records a group expense, including the contributor’s wallet address and a description.
+• Emits an event for frontend synchronization and analytics.
+3. Retrieving Group Data:
+function getGroupData(uint groupId) public view returns (...);
+• Provides an immutable on-chain record of transactions, members, and balances.
+• Eliminates dependency on off-chain storage.
+4. Settling Balances:
+function settleGroup(uint groupId) public;
+• Calculates and updates net balances between group members.
+• Executes settlements automatically using on-chain logic, reducing disputes.
+5. Event Emission:
+• Each key action (e.g., GroupCreated, ExpenseAdded, GroupSettled) emits blockchain 
+events, allowing the frontend to update in real time.
+Frontend Integration via Ethers.js
+The frontend application communicates with the blockchain through Ethers.js, which enables secure 
+and seamless interaction between the user and the smart contract.
+Example interaction flow:
+const provider = new ethers.BrowserProvider(window.ethereum);
+const signer = await provider.getSigner();
+const contract = new ethers.Contract(contractAddress, abi, signer);
+await contract.addExpense(groupId, "Dinner", 120);
+Each transaction is signed by the user’s wallet, verified by the blockchain, and recorded immutably.
+Ethers.js also listens for contract events to provide real-time updates in the user interface.
+Authentication and Security
+• User authentication is achieved entirely through blockchain wallets; no usernames or passwords 
+are required.
+• Transactions are signed using Elliptic Curve Digital Signature Algorithm (ECDSA), ensuring 
+authenticity and non-repudiation.
+• Blockchain consensus mechanisms guarantee that all records are tamper-proof and verifiable by 
+any participant.
+Technical Advantages
+1. Transparency: Every transaction is publicly verifiable on the blockchain.
+2. Security: Eliminates centralized data storage, minimizing the risk of data breaches.
+3. Automation: Smart contracts automatically compute and settle balances, reducing human error.
+4. Decentralization: All operations occur in a distributed manner without a central authority.
+5. Scalability: The architecture supports multiple blockchain networks (Ethereum, Polygon, etc.).
+6. Accessibility: Can be extended with multilingual and offline-first interfaces for rural or low-
+network regions.
+Claims
+1. A decentralized system for managing shared expenses and savings using blockchain smart 
+contracts, comprising:
+• a smart contract module configured to create groups, record transactions, and compute 
+balances;
+• a wallet-based authentication interface; and
+• a frontend application for user interaction and blockchain synchronization.
+2. The system of claim 1, wherein all transactions are recorded immutably on a blockchain 
+network.
+3. The system of claim 1, wherein the smart contract automatically computes and settles member 
+balances.
+4. The system of claim 1, wherein blockchain events are utilized to synchronize transaction data 
+with the frontend.
+5. The system of claim 1, wherein user identity is verified through cryptographic signatures 
+instead of centralized credentials.
+6. The system of claim 1, optionally including multilingual and offline-first capabilities for 
+accessibility in low-connectivity environments.
+Abstract
+A decentralized system for managing group expenses and savings using blockchain smart contracts 
+is disclosed.
+The system enables participants to create groups, record transactions, and settle balances transparently 
+and securely using wallet-based authentication.
+Each transaction is cryptographically signed, verified on-chain, and recorded immutably, ensuring data 
+integrity and eliminating intermediaries.
+The system enhances financial transparency, accountability, and automation in shared financial 
+environments.
