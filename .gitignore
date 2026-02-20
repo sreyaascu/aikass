@@ -4,3 +4,11 @@ __pycache__/
 .env
 .chroma_db/
 
+
+
+#generated chunks and other unimportant reproducible stuff
+
+data/chunks/
+data/embeddings/
+data/extracted/
+
