@@ -10,7 +10,7 @@ def load_chunks(chunks_dir : Path) -> list[tuple[str,str]]:
     if not chunks_dir.exists():
         raise FileNotFoundError(f"Chunks dir not found: {chunks_dir.resolve()}")
     
-    chunk_files = sorted(chunks_dir.glob("chunks_*.txt"))
+    chunk_files = sorted(chunks_dir.glob("chunk_*.txt"))
     chunks : list[tuple[str, str]] = []
 
     for file_path in chunk_files:
@@ -44,7 +44,7 @@ def main() -> None:
             record = {
                     "chunk_id": fname,
                     "text": text,
-                    "embeddings": vector.tolist()
+                    "embedding": vector.tolist()
                     }
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
