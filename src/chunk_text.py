@@ -2,7 +2,7 @@ from pathlib import Path
 
 INPUT_PATH = Path("data/extracted/sample.txt")
 OUT_DIR = Path("data/chunks")
-
+""
 C_SIZE = 900
 OL = 150
 
